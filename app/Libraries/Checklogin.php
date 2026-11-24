@@ -1,0 +1,43 @@
+<?php
+namespace App\Libraries;
+use App\Models\MenuAkses;
+use App\Models\UserLogs;
+use App\Models\Users;
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class CheckLogin
+{
+    /**
+     * Handle an incoming request.
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        // Jika belum login
+        if ($request->session()->get('username') == '') {
+            return redirect('login')->with('warning', 'Anda belum login atau sesi Anda telah berakhir.');
+        }
+        // Jika status user non aktif
+        $user = Users::where('username', $request->session()->get('username'))->first();
+        if (! $user) {
+            $request->session()->flush();
+
+            return redirect('login')->with('warning', 'Akun Anda tidak ditemukan.');
+        }
+        if ($user->status_user == 'Non Aktif') {
+            $request->session()->flush();
+
+            return redirect('login')->with('warning', 'Akun Anda telah dinonaktifkan.');
+        }
+
+        UserLogs::insert([
+            'id_user' => $user->id_user,
+            'ip_address' => $request->ip(),
+            'username' => $request->session()->get('username'),
+            'url' => request()->fullUrl(),
+            'user_agent' => $request->userAgent(),
+        ]);
+        return $next($request);
+    }
+}

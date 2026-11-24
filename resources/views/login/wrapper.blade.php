@@ -1,3 +1,7 @@
+<?php
+use App\Models\Konfigurasi;
+$konfigurasi = Konfigurasi::first();
+?>
 <!doctype html>
 <html lang="en">
   <!--begin::Head-->
@@ -44,6 +48,8 @@
       })();
     </script>
     <!--end::Theme Init-->
+    <!--icon-->
+    <link rel="shortcut icon" href="{{  url('assets/upload/image/'.$konfigurasi->icon) }}">
     <!--begin::Accessibility Meta Tags-->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
     <meta name="color-scheme" content="light dark" />
@@ -52,7 +58,7 @@
     <!--end::Accessibility Meta Tags-->
     <!--begin::Primary Meta Tags-->
     <meta name="title" content="{{  $title }}" />
-    <meta name="author" content="ColorlibHQ" />
+    <meta name="author" content="{{ $konfigurasi->namaweb }}" />
     <meta name="description" content="{{  $title }}"/>
     <meta name="keywords" content="{{  $title }}"/>
     <!--end::Primary Meta Tags-->
@@ -88,10 +94,13 @@
     <!--begin::Required Plugin(AdminLTE)-->
     <link rel="stylesheet" href="{{ asset('assets/admin/css/adminlte.css') }}" />
     <!--end::Required Plugin(AdminLTE)-->
+    {{-- sweetalert --}}
+    <link rel="stylesheet" href="{{ asset('assets/sweetalert/sweetalert2.min.css') }}" />
+    <script src="{{ asset('assets/sweetalert/sweetalert2.all.min.js') }}"></script>
   </head>
   <!--end::Head-->
   <!--begin::Body-->
-  <body class="login-page bg-body-secondary">
+  <body class="login-page bg-success">
     @include('login/index')
 
     <!--begin::Third Party Plugin(OverlayScrollbars)-->
@@ -140,6 +149,28 @@
           });
         }
       });
+
+      // sweetalert2 ada di sini gais
+      @if(session('sukses'))
+        Swal.fire({
+          title: 'Berhasil!',
+          timer: 10000,
+          text: @json(session('sukses')),
+          icon: 'success',
+          confirmButtonText: 'Terima Kasih'
+        })
+      @endif
+
+      @if(session('warning'))
+        Swal.fire({
+          title: 'Oops!',
+          timer: 10000,
+          text: @json(session('warning')),
+          icon: 'warning',
+          confirmButtonText: 'Mohon Maaf. Silakan Coba Lagi'
+        })
+      @endif
+      // end sweetalert2
     </script>
   </body>
 </html>
