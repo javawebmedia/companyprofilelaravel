@@ -1,7 +1,4 @@
-<?php
-use App\Models\Konfigurasi;
-$konfigurasi = Konfigurasi::first();
-?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -80,6 +77,30 @@ $konfigurasi = Konfigurasi::first();
     <link rel="stylesheet" href="{{ asset('assets/sweetalert/sweetalert2.min.css') }}" />
     <script src="{{ asset('assets/sweetalert/sweetalert2.all.min.js') }}"></script>
     <!-- end sweetalert2 -->
+    <!-- fontawesome -->
+    <link rel="stylesheet" href="{{ asset('assets/fontawesome-free/css/all.min.css') }}">
+    <!-- end fontawesome -->
+    <!-- TinyMCE -->
+    <script src="{{ asset('assets/tinymce/js/tinymce/tinymce.min.js') }}"></script>
+    <!-- end TinyMCE -->
+    <!-- dropzone -->
+    <script src="{{ url('assets/dropzone/dropzone.min.js') }}"></script>
+    <link rel="stylesheet" href="{{ url('assets/dropzone/dropzone.min.css') }}" type="text/css" />
+    <!-- end dropzone -->
+    <!-- jquey -->
+    <script src="{{ asset('assets/jquery/jquery-4.1.0.js') }}"></script>
+    <script src="{{ asset('assets/jquery/jquery-ui.min.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('assets/jquery/jquery-ui.min.css') }}" />
+    <!-- end jquey -->
+    <!-- Datatables -->
+    <link rel="stylesheet" href="{{ asset('assets/datatables/dataTables.min.css') }}" />
+    <script src="{{ asset('assets/datatables/dataTables.min.js') }}"></script>
+    <!-- end Datatables -->
+    <style>
+      #ui-datepicker-div {
+          z-index: 999999 !important;
+      }
+    </style>
   </head>
   <!--end::Head-->
 

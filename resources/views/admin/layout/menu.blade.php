@@ -231,7 +231,7 @@
                 <!-- Default box -->
                 <div class="card">
                   
-                  <div class="card-body" style="min-height: 70vh;">
+                  <div class="card-body p-4" style="min-height: 70vh;">
 
                       @if ($errors->any())
                         <div class="alert alert-danger">

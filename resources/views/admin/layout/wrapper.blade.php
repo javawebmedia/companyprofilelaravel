@@ -1,5 +1,9 @@
+<?php
+use App\Models\Konfigurasi;
+$konfigurasi = Konfigurasi::first();
+?>
 @include('admin/layout/head')
 @include('admin/layout/header')
 @include('admin/layout/menu')
-@yield('content')
+@include($content)
 @include('admin/layout/footer')
