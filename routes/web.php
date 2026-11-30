@@ -9,6 +9,8 @@ use App\Http\Controllers\Admin\KategoriController;
 use App\Http\Controllers\Admin\KonfigurasiController;
 use App\Http\Controllers\Admin\AkunController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\Admin\AksesLevelController;
+use App\Http\Controllers\Admin\MenuController;
 
 // Homepage front end
 Route::get('/', [LoginController::class, 'index']);
@@ -61,6 +63,17 @@ Route::middleware(['checklogin'])->prefix('admin')->group(function () {
     Route::get('akses-level/delete/{id}', [AksesLevelController::class, 'delete']);
     Route::get('akses-level/menu/{id}', [AksesLevelController::class, 'menu']);
     Route::post('akses-level/update-menu', [AksesLevelController::class, 'updateMenu']);
+    // menu
+    Route::get('menu', [MenuController::class, 'index']);
+    Route::get('menu/urutkan', [MenuController::class, 'urutkan']);
+    Route::post('menu/update-urutan', [MenuController::class, 'updateUrutan']);
+    Route::post('menu/proses-tambah', [MenuController::class, 'prosesTambah']);
+    Route::get('menu/edit/{id}', [MenuController::class, 'edit']);
+    Route::get('menu/activate/{id}', [MenuController::class, 'activate']);
+    Route::get('menu/urutan/{id}', [MenuController::class, 'urutan']);
+    Route::post('menu/proses-edit/{id} ', [MenuController::class, 'prosesEdit']);
+    Route::get('menu/delete/{id}', [MenuController::class, 'delete']);
+    Route::post('menu/proses', [MenuController::class, 'proses']);
     // user
     Route::get('user', [UserController::class, 'index']);
     Route::post('user/proses', [UserController::class, 'proses']);

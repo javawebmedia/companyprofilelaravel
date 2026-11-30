@@ -1,5 +1,7 @@
 <?php
+
 namespace App\Libraries;
+
 use App\Models\MenuAkses;
 use App\Models\UserLogs;
 use App\Models\Users;
@@ -38,6 +40,28 @@ class CheckLogin
             'url' => request()->fullUrl(),
             'user_agent' => $request->userAgent(),
         ]);
+
+        // check akses
+        $aksesLevelPrev = $request->session()->get('akses_level_prev');
+        $id_akses_level = $request->session()->get('id_akses_level');
+
+        if ($aksesLevelPrev !== 'Admin') {
+            $uriSegment1 = $request->segment(1);
+            $uriSegment2 = $request->segment(2);
+            $link = trim($uriSegment1.'/'.$uriSegment2);
+
+            if ($id_akses_level) {
+                $checkMenuAkses = MenuAkses::checkLevel($id_akses_level, $link);
+            } else {
+                $checkMenuAkses = 0;
+            }
+
+            if ($checkMenuAkses < 1 && $link !== 'admin/akun') {
+                return redirect('login')->with('warning', 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+                abort(403, 'Anda tidak memiliki izin untuk mengakses halaman ini.');
+            }
+        }
+
         return $next($request);
     }
 }

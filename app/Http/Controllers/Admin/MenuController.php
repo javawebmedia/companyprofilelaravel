@@ -43,6 +43,41 @@ class MenuController extends Controller
         return redirect('admin/menu')->with(['sukses' => 'Data status menu: '.$menu->nama_menu.' telah diupdate']);
     }
 
+    // proses
+    public function proses(Request $request)
+    {
+        $request->validate([
+            'id_menu' => 'required',
+        ]);
+
+        $submit = $request->update;
+        $id_menunya = $request->id_menu;
+        if (empty($id_menunya)) {
+            return redirect()->back()->with(['warning' => 'Anda belum memilih data untuk diproses.']);
+        }
+        if ($submit == 'Hapus') {
+            for ($i = 0; $i < count($id_menunya); $i++) {
+                Menu::where('id_menu', $id_menunya[$i])->delete();
+            }
+
+            return redirect()->back()->with(['sukses' => 'Data telah dihapus']);
+        } elseif ($submit == '1') {
+            $data = ['is_active' => 1];
+            for ($i = 0; $i < count($id_menunya); $i++) {
+                Menu::where('id_menu', $id_menunya[$i])->update($data);
+            }
+
+            return redirect()->back()->with(['sukses' => 'Data telah diupdate']);
+        } elseif ($submit == '0') {
+            $data = ['is_active' => 0];
+            for ($i = 0; $i < count($id_menunya); $i++) {
+                Menu::where('id_menu', $id_menunya[$i])->update($data);
+            }
+
+            return redirect()->back()->with(['sukses' => 'Data telah diupdate']);
+        }
+    }
+
     // urutan
     public function urutan($id_menu = null)
     {

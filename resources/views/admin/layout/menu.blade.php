@@ -97,7 +97,12 @@
                       <p>Level Hak Akses</p>
                     </a>
                   </li>
-                  
+                  <li class="nav-item">
+                    <a href="{{ url('admin/menu') }}" class="nav-link">
+                      <i class="nav-icon bi bi-circle"></i>
+                      <p>Menu Website</p>
+                    </a>
+                  </li>
                 </ul>
               </li>
 
