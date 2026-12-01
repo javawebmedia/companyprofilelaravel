@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Konfigurasi;
 use App\Models\Users;
+use App\Models\UnitKerja;
+use App\Models\AksesLevel;
 use Illuminate\Http\Request;
 // panggil fungsi lain
 use Illuminate\Support\Facades\Mail;
@@ -118,17 +120,30 @@ class LoginController extends Controller
             return redirect('login')->with('warning', 'Akun Anda Non Aktif.');
         }
         Auth::login($user);
+        $unit_kerja = UnitKerja::where('id_unit_kerja', $user->id_unit_kerja)->first();
         $konfigurasi = Konfigurasi::first();
+        $akses_level = AksesLevel::where('id_akses_level', $user->id_akses_level)->first();
 
-        Session::put(['id_user' => $user->id_user,
+        $nama_unit_kerja = $unit_kerja ? $unit_kerja->nama_unit_kerja : $konfigurasi->namaweb;
+        $nama_akses_level = $akses_level ? $akses_level->nama_akses_level : '-';
+
+         Session::put(['id_user' => $user->id_user,
+            'id_unit_kerja' => $user->id_unit_kerja,
             'nama' => $user->nama,
             'username' => $user->username,
             'akses_level' => $user->akses_level,
+            'id_akses_level' => $user->id_akses_level,
+            'nama_unit_kerja' => $nama_unit_kerja,
+            'nama_akses_level' => $nama_akses_level,
             // previous for login as
             'id_user_prev' => $user->id_user,
+            'id_unit_kerja_prev' => $user->id_unit_kerja,
             'nama_prev' => $user->nama,
             'username_prev' => $user->username,
             'akses_level_prev' => $user->akses_level,
+            'id_akses_level_prev' => $user->id_akses_level,
+            'nama_unit_kerja_prev' => $nama_unit_kerja,
+            'nama_akses_level_prev' => $nama_akses_level,
         ]);
 
         return redirect()->to('admin/dasbor')->with('sukses', 'Masuk ke Dalam Sistem Berhasil. Selamat Datang '.$user->nama);

@@ -40,7 +40,7 @@
           <ul class="navbar-nav ms-auto">
             <!--begin::Search (small screens: the field above is hidden, so link to the search page)-->
             <li class="nav-item d-xl-none">
-              <a class="nav-link" href="../pages/search-results.html" aria-label="Search">
+              <a class="nav-link" href="{{ asset('assets/admin/pages/search-results.html') }}" aria-label="Search">
                 <i class="bi bi-search" aria-hidden="true"></i>
               </a>
             </li>
@@ -62,7 +62,7 @@
                   <div class="d-flex">
                     <div class="flex-shrink-0">
                       <img
-                        src="../assets/img/user1-128x128.jpg"
+                        src="{{ asset('assets/admin/assets/img/user1-128x128.jpg') }}"
                         alt=""
                         class="img-size-50 rounded-circle me-3"
                       />
@@ -88,7 +88,7 @@
                   <div class="d-flex">
                     <div class="flex-shrink-0">
                       <img
-                        src="../assets/img/user8-128x128.jpg"
+                        src="{{ asset('assets/admin/assets/img/user8-128x128.jpg') }}"
                         alt=""
                         class="img-size-50 rounded-circle me-3"
                       />
@@ -114,7 +114,7 @@
                   <div class="d-flex">
                     <div class="flex-shrink-0">
                       <img
-                        src="../assets/img/user3-128x128.jpg"
+                        src="{{ asset('assets/admin/assets/img/user3-128x128.jpg') }}"
                         alt=""
                         class="img-size-50 rounded-circle me-3"
                       />

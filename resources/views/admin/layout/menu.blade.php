@@ -1,3 +1,6 @@
+<?php
+use App\Models\MenuAkses;
+?>
 <!--begin::Sidebar-->
       <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
         <!--begin::Sidebar Brand-->
@@ -29,114 +32,43 @@
             <!--begin::Sidebar Menu-->
             <ul class="nav sidebar-menu flex-column" data-lte-toggle="treeview" data-accordion="false" id="navigation">
 
-              <!-- Dashboard -->
-              <li class="nav-item">
-                <a href="{{ url('admin/dasbor') }}" class="nav-link {{ request()->is('admin/dasbor') ? 'active' : '' }}">
-                  <i class="nav-icon bi bi-speedometer"></i>
-                  <p>Dashboard</p>
-                </a>
-              </li>
+              <?php foreach($mainMenu as $rowMenu) { 
+                $parent_id  = $rowMenu->id_menu;
+                $subMenu    = MenuAkses::subMenuAksesLevel($parent_id, $id_akses_level);
+                if(count($subMenu) > 0) { ?>
 
-              <!-- Berita -->
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-newspaper"></i>
-                  <p>
-                    Berita/Artikel
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
+                  <!-- pengguna -->
                   <li class="nav-item">
-                    <a href="{{ url('admin/berita') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Semua Berita</p>
+                    <a href="{{ url($rowMenu->link) }}" class="nav-link">
+                      <i class="nav-icon {{ $rowMenu->icon }}"></i>
+                      <p>
+                        {{ $rowMenu->nama_menu }}
+                        <i class="nav-arrow bi bi-chevron-right"></i>
+                      </p>
                     </a>
+                    <ul class="nav nav-treeview">
+                      <?php foreach($subMenu as $rowSubMenu) { ?>
+                      <li class="nav-item">
+                        <a href="{{ url($rowSubMenu->link) }}" class="nav-link">
+                          <i class="nav-icon fa-solid fa-circle-right"></i>
+                          <p>{{ $rowSubMenu->nama_menu }}</p>
+                        </a>
+                      </li>
+                      <?php } ?>
+                    </ul>
                   </li>
-                  <li class="nav-item">
-                    <a href="{{ url('admin/berita/tambah') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Tambah Berita</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="{{ url('admin/kategori') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Kategori Berita</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="{{ url('admin/tags') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Tag Berita</p>
-                    </a>
-                  </li>
-                  
-                </ul>
-              </li>
 
-              <!-- Pengguna -->
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-people"></i>
-                  <p>
-                    Pengguna Sistem
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
-                  <li class="nav-item">
-                    <a href="{{ url('admin/user') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Pengguna Sistem</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="{{ url('admin/akses-level') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Level Hak Akses</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="{{ url('admin/menu') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Menu Website</p>
-                    </a>
-                  </li>
-                </ul>
-              </li>
+                <?php }else{ ?>
 
-              <!-- Konfigurasi -->
-              <li class="nav-item">
-                <a href="#" class="nav-link">
-                  <i class="nav-icon bi bi-gear"></i>
-                  <p>
-                    Konfigurasi
-                    <i class="nav-arrow bi bi-chevron-right"></i>
-                  </p>
-                </a>
-                <ul class="nav nav-treeview">
+                  <!-- dashboard -->
                   <li class="nav-item">
-                    <a href="{{ url('admin/konfigurasi') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Konfigurasi Umum</p>
+                    <a href="{{ url($rowMenu->link) }}" class="nav-link">
+                      <i class="nav-icon {{ $rowMenu->icon }}"></i>
+                      <p>{{ $rowMenu->nama_menu }}</p>
                     </a>
                   </li>
-                  <li class="nav-item">
-                    <a href="{{ url('admin/konfigurasi/logo') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Logo Website</p>
-                    </a>
-                  </li>
-                  <li class="nav-item">
-                    <a href="{{ url('admin/konfigurasi/icon') }}" class="nav-link">
-                      <i class="nav-icon bi bi-circle"></i>
-                      <p>Icon Website</p>
-                    </a>
-                  </li>
-                  
-                </ul>
-              </li>
+
+              <?php }} ?>
               
             </ul>
             <!--end::Sidebar Menu-->

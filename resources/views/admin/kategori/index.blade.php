@@ -29,12 +29,12 @@
 <table class="table table-sm" id="example1">
 <thead class="table-light">
     <tr>
-        <th width="5%">NO</th>
+        <th width="2%">NO</th>
         <th width="20%">NAMA</th>
         <th width="20%">KETERANGAN</th>
-        <th width="10%">SLUG</th>
-        <th>STATUS</th>
-        <th>ACTION</th>
+        <th width="20%">SLUG</th>
+        <th width="10%">STATUS</th>
+        <th width="10%">ACTION</th>
 </tr>
 </thead>
 <tbody>

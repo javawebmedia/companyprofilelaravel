@@ -11,6 +11,12 @@ use App\Http\Controllers\Admin\AkunController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\AksesLevelController;
 use App\Http\Controllers\Admin\MenuController;
+use App\Http\Controllers\Admin\UnitKerjaController;
+use App\Http\Controllers\Admin\GaleriController;
+use App\Http\Controllers\Admin\DownloadController;
+use App\Http\Controllers\Admin\PanduanController;
+use App\Http\Controllers\Admin\KategoriDownloadController;
+use App\Http\Controllers\Admin\JenisUnitKerjaController;
 
 // Homepage front end
 Route::get('/', [LoginController::class, 'index']);
@@ -29,6 +35,36 @@ Route::post('refresh-chaptcha', [LoginController::class, 'refreshChaptcha']);
 Route::middleware(['checklogin'])->prefix('admin')->group(function () {
     // admin dasbor
     Route::get('dasbor', [DasborController::class, 'index']);
+    // galeri
+    Route::get('galeri', [GaleriController::class, 'index']);
+    Route::post('galeri/proses-tambah', [GaleriController::class, 'prosesTambah']);
+    Route::get('galeri/activate/{id}', [GaleriController::class, 'activate']);
+    Route::post('galeri/proses-edit', [GaleriController::class, 'prosesEdit']);
+    Route::get('galeri/delete/{id}', [GaleriController::class, 'delete']);
+    // panduan
+    Route::get('panduan', [PanduanController::class, 'index']);
+    Route::get('panduan/unduh/{id}', [PanduanController::class, 'unduh']);
+    // unit-kerja
+    Route::get('jenis-unit-kerja', [JenisUnitKerjaController::class, 'index']);
+    Route::post('jenis-unit-kerja/proses-tambah', [JenisUnitKerjaController::class, 'prosesTambah']);
+    Route::get('jenis-unit-kerja/activate/{id}', [JenisUnitKerjaController::class, 'activate']);
+    Route::post('jenis-unit-kerja/proses-edit', [JenisUnitKerjaController::class, 'prosesEdit']);
+    Route::get('jenis-unit-kerja/delete/{id}', [JenisUnitKerjaController::class, 'delete']);
+    // unit-kerja
+    Route::get('unit-kerja', [UnitKerjaController::class, 'index']);
+    Route::post('unit-kerja/proses-tambah', [UnitKerjaController::class, 'prosesTambah']);
+    Route::get('unit-kerja/edit/{id}', [UnitKerjaController::class, 'edit']);
+    Route::get('unit-kerja/activate/{id}', [UnitKerjaController::class, 'activate']);
+    Route::post('unit-kerja/proses-edit', [UnitKerjaController::class, 'prosesEdit']);
+    Route::get('unit-kerja/delete/{id}', [UnitKerjaController::class, 'delete']);
+    // download
+    Route::get('download', [DownloadController::class, 'index']);
+    Route::post('download/proses-tambah', [DownloadController::class, 'prosesTambah']);
+    Route::get('download/unduh/{id}', [DownloadController::class, 'unduh']);
+    Route::get('download/kategori-download/{id}', [DownloadController::class, 'kategoriDownload']);
+    Route::get('download/edit/{id}', [DownloadController::class, 'edit']);
+    Route::post('download/proses-edit', [DownloadController::class, 'prosesEdit']);
+    Route::get('download/delete/{id}', [DownloadController::class, 'delete']);
      // akun
     Route::get('akun', [AkunController::class, 'index']);
     Route::post('akun/proses', [AkunController::class, 'proses']);

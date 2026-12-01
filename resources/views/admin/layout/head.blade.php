@@ -91,6 +91,8 @@
     <script src="{{ asset('assets/jquery/jquery-4.1.0.js') }}"></script>
     <script src="{{ asset('assets/jquery/jquery-ui.min.js') }}"></script>
     <link rel="stylesheet" href="{{ asset('assets/jquery/jquery-ui.min.css') }}" />
+    <link href="https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/css/select2.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/select2@4.2.0/dist/js/select2.min.js"></script>
     <!-- end jquey -->
     <!-- Datatables -->
     <link rel="stylesheet" href="{{ asset('assets/datatables/dataTables.min.css') }}" />

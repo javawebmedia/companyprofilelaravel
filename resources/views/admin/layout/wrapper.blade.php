@@ -1,6 +1,9 @@
 <?php
 use App\Models\Konfigurasi;
-$konfigurasi = Konfigurasi::first();
+use App\Models\MenuAkses;
+$konfigurasi    = Konfigurasi::first();
+$id_akses_level = session()->get('id_akses_level');
+$mainMenu       = MenuAkses::menuAksesLevel($id_akses_level);
 ?>
 @include('admin/layout/head')
 @include('admin/layout/header')

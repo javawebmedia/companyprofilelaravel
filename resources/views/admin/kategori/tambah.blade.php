@@ -27,7 +27,7 @@
 					<div class="col-sm-9">
 						<input type="text" name="nama_kategori" id="nama_kategori" class="form-control mb-3" placeholder="Nama lengkap" value="{{ old('nama_kategori') }}" required>
 
-						<input type="text" name="slug_kategori" id="slug_kategori" class="form-control form-control-sm bg-secondary" placeholder="Slug lengkap" value="{{ old('slug_kategori') }}" required>
+						<input type="text" name="slug_kategori" id="slug_kategori" class="form-control form-control-sm bg-light" placeholder="Slug lengkap" value="{{ old('slug_kategori') }}" required>
 
 						<script>
 						document.addEventListener('DOMContentLoaded', function () {
